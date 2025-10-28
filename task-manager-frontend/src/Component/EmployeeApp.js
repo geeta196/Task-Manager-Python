@@ -1,6 +1,13 @@
+
 import React, { useEffect, useState } from "react";
-import axios from "axios";
-import "./EmployeeApp.css"; // ✅ Import the CSS file
+import {
+  fetchEmployeesAPI,
+  addEmployeeAPI,
+  deleteEmployeeAPI,
+  updateEmployeeAPI,
+  searchEmployeeAPI,
+} from "./Service.js";
+import "./EmployeeApp.css";
 
 function EmployeeApp() {
   const [employees, setEmployees] = useState([]);
@@ -9,12 +16,10 @@ function EmployeeApp() {
   const [position, setPosition] = useState("");
   const [search, setSearch] = useState("");
 
-  const API = "http://127.0.0.1:5000";
-
   // ---------------- FETCH ALL EMPLOYEES ----------------
   const fetchEmployees = async () => {
     try {
-      const res = await axios.get(`${API}/employees`);
+      const res = await fetchEmployeesAPI();
       setEmployees(res.data);
     } catch (err) {
       console.error("Error fetching employees:", err);
@@ -34,7 +39,7 @@ function EmployeeApp() {
       fd.append("name", name);
       fd.append("email", email);
       fd.append("position", position);
-      await axios.post(`${API}/employees`, fd);
+      await addEmployeeAPI(fd);
       setName("");
       setEmail("");
       setPosition("");
@@ -51,7 +56,7 @@ function EmployeeApp() {
     try {
       const fd = new FormData();
       fd.append("employee_id", id);
-      await axios.post(`${API}/employees/delete`, fd);
+      await deleteEmployeeAPI(fd);
       fetchEmployees();
     } catch (err) {
       console.error(err);
@@ -61,9 +66,9 @@ function EmployeeApp() {
 
   // ---------------- UPDATE EMPLOYEE ----------------
   const updateEmployee = async (id) => {
-    const newName = prompt("Enter new name (leave blank to skip):");
-    const newEmail = prompt("Enter new email (leave blank to skip):");
-    const newPosition = prompt("Enter new position (leave blank to skip):");
+    const newName = prompt("Enter new name :");
+    const newEmail = prompt("Enter new email :");
+    const newPosition = prompt("Enter new position :");
 
     const fd = new FormData();
     fd.append("employee_id", id);
@@ -72,7 +77,7 @@ function EmployeeApp() {
     if (newPosition) fd.append("position", newPosition);
 
     try {
-      await axios.post(`${API}/employees/update`, fd);
+      await updateEmployeeAPI(fd);
       fetchEmployees();
     } catch (err) {
       console.error(err);
@@ -90,7 +95,7 @@ function EmployeeApp() {
     try {
       const fd = new FormData();
       fd.append("name", search);
-      const res = await axios.post(`${API}/employees/search`, fd);
+      const res = await searchEmployeeAPI(fd);
       setEmployees(res.data);
     } catch (err) {
       console.error(err);
@@ -103,7 +108,7 @@ function EmployeeApp() {
     <div className="app-container">
       {/* Navbar */}
       <nav className="navbar">
-        <h1>Employee Manager</h1>
+        <h1>Employee Task Manager</h1>
       </nav>
 
       <div className="content">
