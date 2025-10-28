@@ -1,12 +1,8 @@
-import './App.css';
-import TaskApp from './Component/TaskApp'; // ✅ import the child component
+import React from "react";
+import EmployeeApp from "./Component/EmployeeApp";
 
 function App() {
-  return (
-    <div className="App">
-      <TaskApp/> {/* ✅ render the imported component */}
-    </div>
-  );
+  return <EmployeeApp />;
 }
 
 export default App;
